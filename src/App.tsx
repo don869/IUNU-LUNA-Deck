@@ -1,5 +1,5 @@
-import TestSlide from "./components/TestSlide";
+import CaseStudySlide from "./components/CaseStudySlide";
 
 export default function App() {
-  return <TestSlide />;
+  return <CaseStudySlide />;
 }
