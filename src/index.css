@@ -1,0 +1,428 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 10% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 30 8% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 30 8% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 36 90% 55%;
+    --primary-foreground: 30 10% 8%;
+
+    --secondary: 150 40% 35%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 30 6% 18%;
+    --muted-foreground: 30 10% 55%;
+
+    --accent: 150 35% 45%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 8% 20%;
+    --input: 30 8% 20%;
+    --ring: 36 90% 55%;
+
+    --radius: 0.75rem;
+
+    --slide-amber: 36 90% 55%;
+    --slide-amber-glow: 36 100% 65%;
+    --slide-green: 150 40% 35%;
+    --slide-green-light: 150 45% 55%;
+    --slide-dark: 30 10% 8%;
+    --slide-dark-surface: 30 8% 12%;
+    --slide-cream: 40 20% 95%;
+    --slide-warm-gray: 30 6% 30%;
+    --walmart-blue: 210 100% 40%;
+    --walmart-blue-glow: 210 100% 60%;
+    --loblaws-red: 4 86% 54%;
+    --loblaws-red-glow: 4 90% 64%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* Monochrome deck override: black/white/gray only */
+  .deck-monochrome {
+    --slide-amber: 0 0% 80%;
+    --slide-amber-glow: 0 0% 95%;
+    --slide-green: 0 0% 35%;
+    --slide-green-light: 0 0% 65%;
+    --slide-cream: 0 0% 96%;
+    --slide-warm-gray: 0 0% 30%;
+    --ring: 0 0% 80%;
+  }
+
+  /* VB deck override: white base with VB's teal + lime + navy */
+  .deck-vb {
+    --background: 0 0% 100%;
+    --foreground: 205 60% 14%;
+    --card: 200 25% 98%;
+    --card-foreground: 205 60% 14%;
+    --popover: 200 25% 98%;
+    --popover-foreground: 205 60% 14%;
+    --primary: 188 78% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 78 60% 44%;
+    --secondary-foreground: 205 60% 14%;
+    --muted: 200 20% 94%;
+    --muted-foreground: 205 20% 40%;
+    --accent: 78 60% 44%;
+    --accent-foreground: 205 60% 14%;
+    --border: 200 20% 88%;
+    --input: 200 20% 88%;
+    --ring: 188 78% 42%;
+
+    /* Semantic slide tokens re-mapped for a light theme.
+       --slide-dark now == white base, --slide-cream now == deep navy ink,
+       so existing dark-first slides invert cleanly. */
+    --slide-amber: 188 78% 40%;         /* VB teal */
+    --slide-amber-glow: 188 85% 52%;
+    --slide-green: 78 60% 38%;          /* VB lime */
+    --slide-green-light: 78 65% 48%;
+    --slide-dark: 0 0% 100%;            /* base surface = white */
+    --slide-dark-surface: 200 40% 90%;  /* cards / panels – visible tinted gray */
+    --slide-cream: 205 60% 14%;         /* primary ink = deep navy */
+    --slide-warm-gray: 205 25% 55%;     /* borders / muted lines */
+  }
+
+  /* Light-theme adjustments so dark-first slide chrome stays readable on white */
+  .deck-vb .gradient-dark-overlay {
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.35) 0%, hsl(205 60% 14% / 0.45) 100%);
+  }
+  .deck-vb .gradient-side-overlay-enhanced {
+    background: linear-gradient(90deg, hsl(0 0% 100% / 0.94) 0%, hsl(0 0% 100% / 0.82) 42%, hsl(0 0% 100% / 0.35) 72%, transparent 100%);
+  }
+  .deck-vb .gradient-bottom-vignette {
+    background: linear-gradient(0deg, hsl(0 0% 100% / 0.55) 0%, transparent 40%);
+  }
+  .deck-vb .slide-ambient-glow {
+    background:
+      radial-gradient(ellipse 80% 60% at 15% 85%, hsl(188 78% 42% / 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 55% at 85% 15%, hsl(78 60% 44% / 0.10) 0%, transparent 70%),
+      linear-gradient(180deg, #ffffff 0%, #f2f7f8 100%);
+  }
+  .deck-vb .presentation-mode {
+    background: #ffffff;
+  }
+
+  /* Panels / cards using bg-slide-dark-surface with low opacity need a solid
+     fallback so they don't blend into white. Force at least a light tint. */
+  .deck-vb [class*="bg-slide-dark-surface"] {
+    background-color: hsl(200 35% 94%) !important;
+  }
+
+  /* Borders using slide-cream at low opacity are near-invisible on white.
+     Boost them to a mid navy-gray for definition. */
+  .deck-vb [class*="border-slide-cream/1"],
+  .deck-vb [class*="border-slide-cream/2"] {
+    border-color: hsl(205 25% 78%) !important;
+  }
+
+  /* Muted / low-opacity slide-cream text (kickers, captions, footers) needs
+     to stay readable navy – clamp minimum opacity ~0.55. */
+  .deck-vb .text-slide-cream\/15,
+  .deck-vb .text-slide-cream\/20,
+  .deck-vb .text-slide-cream\/25,
+  .deck-vb .text-slide-cream\/30,
+  .deck-vb .text-slide-cream\/35,
+  .deck-vb .text-slide-cream\/40 {
+    color: hsl(205 30% 45%) !important;
+  }
+  .deck-vb .text-slide-cream\/45,
+  .deck-vb .text-slide-cream\/50,
+  .deck-vb .text-slide-cream\/55 {
+    color: hsl(205 40% 30%) !important;
+  }
+
+  /* Divider bars using bg-slide-cream at low opacity – make visible */
+  .deck-vb [class*="bg-slide-cream/1"],
+  .deck-vb [class*="bg-slide-cream/2"] {
+    background-color: hsl(205 25% 75%) !important;
+  }
+
+  /* Azura deck: high-contrast light theme optimized for a sunlit Moroccan boardroom + projector.
+     Surface tokens (--slide-dark, --slide-dark-surface) are WHITE.
+     Text token (--slide-cream) is INK so text-slide-cream renders dark on white – including
+     arbitrary Tailwind classes like text-[hsl(var(--slide-cream)/0.5)] used in DeckGate. */
+  .deck-azura {
+    --slide-amber: 140 75% 22%;         /* deep Azura forest green – primary accent */
+    --slide-amber-glow: 8 88% 44%;      /* deep tomato – secondary accent */
+    --slide-green: 140 75% 22%;
+    --slide-green-light: 140 60% 32%;
+    --slide-dark: 0 0% 100%;            /* page/surface – white */
+    --slide-dark-surface: 0 0% 100%;
+    --slide-cream: 0 0% 10%;            /* text ink – dark on white */
+    --slide-warm-gray: 0 0% 30%;        /* secondary text */
+  }
+
+  /* Pure white ambient – no gradients that lift contrast under projector lamps */
+  .deck-azura .slide-ambient-glow { background: hsl(0 0% 100%); }
+  .deck-azura .presentation-mode { background: hsl(0 0% 100%); }
+
+  /* Kill low-opacity greys that vanish in sunlight – force text utilities to solid ink */
+  .deck-azura .text-slide-cream,
+  .deck-azura [class*="text-slide-cream/"] {
+    color: hsl(0 0% 10%) !important;
+    opacity: 1 !important;
+  }
+  .deck-azura .text-slide-warm-gray,
+  .deck-azura [class*="text-slide-warm-gray/"] {
+    color: hsl(0 0% 30%) !important;
+    opacity: 1 !important;
+  }
+
+  /* Faint borders/cards on white were designed for a dark surface – give them visible tints */
+  .deck-azura [class*="border-slide-cream/"] {
+    border-color: hsl(140 20% 78%) !important;
+  }
+  .deck-azura [class*="border-slide-amber/"] {
+    border-color: hsl(140 60% 30% / 0.5) !important;
+  }
+  .deck-azura [class*="bg-slide-cream/"] {
+    background-color: hsl(140 30% 96%) !important;
+  }
+  /* bg-slide-dark/70 (used behind decision cards on cover) must render as a light card, not white-on-white */
+  .deck-azura [class*="bg-slide-dark/"] {
+    background-color: hsl(140 25% 94%) !important;
+  }
+
+  /* Projector QA: ban pale accent text in the Azura deck. These classes were readable
+     on the old dark theme but wash out on white in a bright conference room. */
+  .deck-azura .azura-tone-ok,
+  .deck-azura .text-emerald-300,
+  .deck-azura .text-green-300,
+  .deck-azura .text-lime-300 {
+    color: hsl(140 76% 18%) !important;
+  }
+  .deck-azura .azura-tone-warn,
+  .deck-azura .text-amber-200,
+  .deck-azura .text-yellow-200,
+  .deck-azura .text-orange-200 {
+    color: hsl(8 82% 34%) !important;
+  }
+  .deck-azura .azura-dot-ok {
+    background-color: hsl(140 76% 18%) !important;
+  }
+  .deck-azura .azura-dot-warn {
+    background-color: hsl(8 82% 34%) !important;
+  }
+
+  /* Meeting-room readability: no delayed low-opacity text states on Azura slides.
+     Content should be fully legible immediately after advancing, even in sunlight. */
+  .deck-azura .animate-fade-in,
+  .deck-azura .animate-fade-in-up,
+  .deck-azura .animate-slide-in-left,
+  .deck-azura .animate-slide-in-right,
+  .deck-azura .animate-scale-in,
+  .deck-azura .animate-count-up {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+    opacity: 1 !important;
+  }
+
+  /* The gold glow around the logo pill reads as a smudge on white – replace with a clean hairline */
+  .deck-azura .shadow-\[0_0_30px_rgba\(245\,220\,140\,0\.20\)\],
+  .deck-azura .shadow-\[0_0_40px_rgba\(245\,220\,140\,0\.25\)\] {
+    box-shadow: 0 1px 2px hsl(140 60% 20% / 0.08), 0 0 0 1px hsl(140 60% 25% / 0.25) !important;
+  }
+
+  /* Forest→tomato ink gradient, saturated for projector legibility */
+  .deck-azura .text-gradient-amber {
+    background-image: linear-gradient(135deg, hsl(140 75% 20%) 0%, hsl(8 88% 42%) 100%) !important;
+  }
+
+
+
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Slide content font scaling */
+.slide-content {
+  font-family: 'DM Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.slide-content .font-display {
+  font-family: 'Space Grotesk', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* Slide scaling wrapper */
+.slide-wrapper {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  left: 50%;
+  top: 50%;
+  margin-left: -960px;
+  margin-top: -540px;
+  transform: scale(var(--scale));
+  transform-origin: center center;
+}
+
+/* Fullscreen presentation */
+.presentation-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: hsl(var(--slide-dark));
+  cursor: none;
+}
+
+.presentation-mode.cursor-visible {
+  cursor: default;
+}
+
+/* Gradient utilities */
+.gradient-amber {
+  background: linear-gradient(135deg, hsl(var(--slide-amber)), hsl(var(--slide-amber-glow)));
+}
+
+.gradient-dark-overlay {
+  background: linear-gradient(180deg, hsl(var(--slide-dark) / 0.7) 0%, hsl(var(--slide-dark) / 0.9) 100%);
+}
+
+.gradient-side-overlay {
+  background: linear-gradient(90deg, hsl(var(--slide-dark) / 0.95) 0%, hsl(var(--slide-dark) / 0.7) 50%, transparent 100%);
+}
+
+.text-gradient-amber {
+  background: linear-gradient(135deg, hsl(var(--slide-amber)), hsl(var(--slide-amber-glow)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Stat card glow */
+.stat-glow {
+  box-shadow: 0 0 40px hsl(var(--slide-amber) / 0.15), 0 0 80px hsl(var(--slide-amber) / 0.05);
+}
+
+/* Thumbnail active */
+.thumbnail-active {
+  box-shadow: 0 0 0 3px hsl(var(--slide-amber));
+}
+
+/* Slide transitions */
+.slide-transition-enter {
+  animation: slide-fade-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slide-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(var(--scale)) translateX(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(var(--scale)) translateX(0);
+  }
+}
+
+/* Subtle ambient glow for dark slides */
+.slide-ambient-glow {
+  background: radial-gradient(ellipse 80% 60% at 20% 80%, hsl(var(--slide-amber) / 0.06) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 50% at 80% 20%, hsl(var(--slide-green) / 0.04) 0%, transparent 70%);
+}
+
+/* Enhanced gradient overlays */
+.gradient-side-overlay-enhanced {
+  background: linear-gradient(90deg, hsl(var(--slide-dark) / 0.97) 0%, hsl(var(--slide-dark) / 0.85) 35%, hsl(var(--slide-dark) / 0.4) 65%, transparent 100%);
+}
+
+.gradient-bottom-vignette {
+  background: linear-gradient(0deg, hsl(var(--slide-dark) / 0.8) 0%, transparent 40%),
+              linear-gradient(180deg, hsl(var(--slide-dark) / 0.3) 0%, transparent 30%);
+}
+
+/* Greenhouse ecosystem animations */
+@keyframes pulse-dot {
+  0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.8; }
+  50% { transform: translateY(-50%) scale(1.6); opacity: 0.3; }
+}
+
+@keyframes flow-particle-left {
+  0% { left: 0; opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@keyframes flow-particle-right {
+  0% { right: 0; opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { right: 100%; opacity: 0; }
+}
+
+/* Slow pulsing glow for call-to-action buttons */
+@keyframes glow-slow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--slide-amber) / 0.35), 0 0 40px hsl(var(--slide-amber) / 0.15);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--slide-amber) / 0.65), 0 0 60px hsl(var(--slide-amber) / 0.35);
+  }
+}
+
+.glow-slow {
+  animation: glow-slow 3s ease-in-out infinite;
+}
+
+/* Bilingual overlay – Mandarin subtitle appended under English text on /vb */
+.deck-vb .zh-sub {
+  display: block;
+  margin-top: 0.35em;
+  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-weight: 400;
+  font-size: 0.62em;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: hsl(var(--slide-cream) / 0.65);
+  text-transform: none;
+  text-decoration: none;
+  font-style: normal;
+  opacity: 0.85;
+  white-space: normal;
+}
+
+/* Slightly larger + brighter under big headings so it stays legible */
+.deck-vb h1 .zh-sub,
+.deck-vb h2 .zh-sub {
+  font-size: 0.42em;
+  color: hsl(var(--slide-cream) / 0.7);
+  margin-top: 0.5em;
+}
+
+/* Kickers / small chrome – keep zh compact */
+.deck-vb .zh-sub[lang="zh"] {
+  letter-spacing: 0;
+}
